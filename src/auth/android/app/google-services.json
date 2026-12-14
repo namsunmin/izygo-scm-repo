@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "747451573990",
+    "project_id": "selab-auth-9fe70",
+    "storage_bucket": "selab-auth-9fe70.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:747451573990:android:8edf931d9c1113003abd27",
+        "android_client_info": {
+          "package_name": "com.example.auth"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC26ZWJpEKKVnl-nOelU7DRacgV_X7URBs"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
