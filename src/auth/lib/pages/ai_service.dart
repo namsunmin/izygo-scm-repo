@@ -4,6 +4,11 @@ class AiService {
   // Your working API Key
   static const String _apiKey = 'AIzaSyBVd0cxAn8kOFsD8txTm9v5kXOu7uThilg';
 
+  // SIMULATED CR-02: Adapted external AI provider model ID, API version, and timeout standard
+  static const String aiModelId = 'gemini-2.5-flash';
+  static const String aiApiVersion = 'v2';
+  static const Duration requestTimeout = Duration(seconds: 15);
+
   late final GenerativeModel _model;
   late final ChatSession _chat;
   bool _isInitialized = false;
