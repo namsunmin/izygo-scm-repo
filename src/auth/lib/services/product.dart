@@ -31,14 +31,21 @@ class Product {
 
   // Convert Map -> Object (From Firestore)
   factory Product.fromMap(Map<String, dynamic> map, String docId) {
+    // SIMULATED CR-04: Safely handle unexpected data types
+    final nameValue = map['name'];
+    final stockValue = map['stock'];
+    final reorderValue = map['reorder'];
+    final categoryValue = map['category'];
+    final imagePathValue = map['imagePath'];
+
     return Product(
       id: docId,
-      name: map['name'] ?? '',
+      name: nameValue is String ? nameValue : '',
       price: map['price'] ?? 'RM0.00',
-      stock: map['stock'] ?? 0,
-      category: map['category'] ?? '',
-      imagePath: map['imagePath'] ?? '',
-      reorder: map['reorder'] ?? 0,
+      stock: stockValue is int ? stockValue : 0,
+      category: categoryValue is String ? categoryValue : '',
+      imagePath: imagePathValue is String ? imagePathValue : '',
+      reorder: reorderValue is int ? reorderValue : 0,
     );
   }
 }
