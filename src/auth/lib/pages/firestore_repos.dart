@@ -69,9 +69,27 @@ class FirestoreRepos {
   }
 
   Future<void> verifyQrAndComplete({required String code}) async {
-    final ref = _orders.doc(code);
-    final snap = await ref.get();
-    if (!snap.exists) throw Exception('Order not found');
+    // SIMULATED CR-01: Try document ID first, then fall back to the 'qr' field.
+    var ref = _orders.doc(code);
+    var snap = await ref.get();
+    if (!snap.exists) {
+      // SIMULATED CR-01: Placeholder fallback lookup by 'qr' field.
+      final qrQuery = await _orders.where('qr', isEqualTo: code).limit(1).get();
+      if (qrQuery.docs.isEmpty) throw Exception('Order not found');
+      snap = qrQuery.docs.first;
+      ref = snap.reference;
+    }
+
+    // SIMULATED CR-01: Allow completion only when current status is READY.
+    final data = snap.data();
+    final currentStatus = data?['status'] as String?;
+    if (currentStatus != OrderStatus.READY.name) {
+      throw Exception(
+        'Invalid order status for pickup: ${currentStatus ?? 'UNKNOWN'} '
+        '(expected ${OrderStatus.READY.name})',
+      );
+    }
+
     await ref.update({
       'status': OrderStatus.COMPLETED.name,
       'completedAt': FieldValue.serverTimestamp(),
