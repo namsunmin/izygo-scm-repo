@@ -12,7 +12,27 @@ class ProductService {
   Future<List<Product>> fetchProducts() async {
     final res = await api.get("${ApiConfig.baseUrl}/admin/products");
     final data = jsonDecode(res.body) as List;
-    return data.map((e) => Product.fromMap(e as Map<String, dynamic>, e['id']?.toString() ?? '')).toList();
+    return data
+        .map((e) => Product.fromMap(e as Map<String, dynamic>, e['id']?.toString() ?? ''))
+        .toList();
+  }
+
+  /// CR-03: Client-side case-insensitive keyword and category filter helper
+  static List<Product> filterProducts({
+    required List<Product> products,
+    required String query,
+    String category = "All Items",
+  }) {
+    final normalizedQuery = query.trim().toLowerCase();
+    final normalizedCategory = category.trim().toLowerCase();
+
+    return products.where((p) {
+      final matchCat = normalizedCategory == "all items" ||
+          p.category.trim().toLowerCase() == normalizedCategory;
+      final matchSearch = normalizedQuery.isEmpty ||
+          p.name.toLowerCase().contains(normalizedQuery);
+      return matchCat && matchSearch;
+    }).toList();
   }
 
   Future<void> createProduct({
